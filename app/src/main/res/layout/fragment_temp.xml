@@ -1,0 +1,57 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#F1F8E9"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:text="🌡️ Celsius ↔ Fahrenheit"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:textColor="#1B5E20"
+        android:layout_marginBottom="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <RadioGroup android:id="@+id/rgTemp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton android:id="@+id/rbCtoF"
+            android:text="C → F"
+            android:textColor="#2E7D32"
+            android:checked="true"/>
+        <RadioButton android:id="@+id/rbFtoC"
+            android:text="F → C"
+            android:textColor="#2E7D32"
+            android:layout_marginStart="16dp"/>
+    </RadioGroup>
+
+    <EditText android:id="@+id/etTempInput"
+        android:hint="Entrer la valeur"
+        android:inputType="numberDecimal"
+        android:background="@android:drawable/edit_text"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button android:id="@+id/btnConvertTemp"
+        android:text="Calculer"
+        android:backgroundTint="#2E7D32"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView android:id="@+id/tvTempResult"
+        android:text="Résultat : -"
+        android:textSize="18sp"
+        android:textColor="#1B5E20"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>

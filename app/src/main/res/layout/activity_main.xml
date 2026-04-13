@@ -3,33 +3,38 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="#F1F8E9"
+    android:background="#E8F5E9"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Header -->
+    <!-- Barre d'actions principale -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#2E7D32"
-        android:layout_gravity="center"
+        android:background="#388E3C"
+        android:elevation="4dp"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"/>
-    <!-- Onglets -->
+
+    <!-- Barre de navigation par onglets -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#1B5E20"
-        app:tabTextColor="#A5D6A7"
+        android:layout_height="48dp"
+        android:background="#255C28"
+        app:tabTextColor="#C8E6C9"
         app:tabSelectedTextColor="#FFFFFF"
-        app:tabIndicatorColor="#FFFFFF"
-        app:tabIndicatorFullWidth="false"
-        app:tabMode="fixed"/>
+        app:tabIndicatorColor="#A5D6A7"
+        app:tabIndicatorHeight="3dp"
+        app:tabIndicatorFullWidth="true"
+        app:tabMode="fixed"
+        app:tabRippleColor="#33FFFFFF"/>
 
+    <!-- Zone d'affichage des fragments -->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:background="#E8F5E9"/>
 
 </LinearLayout>

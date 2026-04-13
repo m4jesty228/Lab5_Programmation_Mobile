@@ -1,57 +1,83 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#F1F8E9"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="28dp"
+    android:background="#E8F5E9"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Titre du fragment -->
     <TextView
-        android:text="📏 Km ↔ Miles"
+        android:text="🗺️ Conversion de Distance"
         android:textStyle="bold"
-        android:textSize="18sp"
-        android:textColor="#1B5E20"
-        android:layout_marginBottom="16dp"
+        android:textSize="20sp"
+        android:textColor="#255C28"
+        android:layout_marginBottom="8dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Sous-titre -->
+    <TextView
+        android:text="Kilomètres ↔ Miles"
+        android:textSize="14sp"
+        android:textColor="#388E3C"
+        android:layout_marginBottom="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Choix de direction -->
+    <TextView
+        android:text="Choisir la conversion :"
+        android:textSize="14sp"
+        android:textColor="#388E3C"
+        android:layout_marginBottom="6dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
     <RadioGroup android:id="@+id/rgDist"
-        android:orientation="horizontal"
-        android:layout_marginBottom="12dp"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
+
         <RadioButton android:id="@+id/rbKmToMiles"
-            android:text="Km → Miles"
-            android:textColor="#2E7D32"
+            android:text="Kilomètres → Miles"
+            android:textColor="#255C28"
             android:checked="true"/>
+
         <RadioButton android:id="@+id/rbMilesToKm"
-            android:text="Miles → Km"
-            android:textColor="#2E7D32"
-            android:layout_marginStart="16dp"/>
+            android:text="Miles → Kilomètres"
+            android:textColor="#255C28"
+            android:layout_marginTop="4dp"/>
     </RadioGroup>
 
+    <!-- Champ de saisie -->
     <EditText android:id="@+id/etDistInput"
-        android:hint="Entrer la valeur"
+        android:hint="Saisir la distance"
         android:inputType="numberDecimal"
         android:background="@android:drawable/edit_text"
-        android:padding="8dp"
-        android:layout_marginBottom="12dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <Button android:id="@+id/btnConvertDist"
-        android:text="Calculer"
-        android:backgroundTint="#2E7D32"
-        android:textColor="#FFFFFF"
+        android:padding="10dp"
         android:layout_marginBottom="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 
+    <!-- Bouton de conversion -->
+    <Button android:id="@+id/btnConvertDist"
+        android:text="Convertir"
+        android:backgroundTint="#388E3C"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- Affichage du résultat -->
     <TextView android:id="@+id/tvDistResult"
-        android:text="Résultat : -"
-        android:textSize="18sp"
-        android:textColor="#1B5E20"
+        android:text="Résultat : —"
+        android:textSize="20sp"
+        android:textColor="#255C28"
         android:textStyle="bold"
-        android:layout_width="wrap_content"
+        android:gravity="center"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 
 </LinearLayout>

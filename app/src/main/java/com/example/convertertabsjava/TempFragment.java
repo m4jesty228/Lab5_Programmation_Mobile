@@ -10,46 +10,68 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+/**
+ * Fragment de conversion de températures (Celsius <-> Fahrenheit)
+ * @author DOSSAH Landry
+ */
 public class TempFragment extends Fragment {
 
-    RadioGroup rgTemp;
-    RadioButton rbCtoF, rbFtoC;
-    EditText etTempInput;
-    Button btnConvertTemp;
-    TextView tvTempResult;
+    // Constantes de conversion Celsius/Fahrenheit
+    private static final double COEFFICIENT = 1.8;
+    private static final double DECALAGE    = 32.0;
+
+    private RadioGroup    groupeDirection;
+    private RadioButton   choixCversF, choixFversC;
+    private EditText      champTemperature;
+    private Button        boutonConvertir;
+    private TextView      labelResultat;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
 
-        View view = inflater.inflate(R.layout.fragment_temp, container, false);
+        View vue = inflater.inflate(R.layout.fragment_temp, container, false);
 
-        rgTemp = view.findViewById(R.id.rgTemp);
-        rbCtoF = view.findViewById(R.id.rbCtoF);
-        rbFtoC = view.findViewById(R.id.rbFtoC);
-        etTempInput = view.findViewById(R.id.etTempInput);
-        btnConvertTemp = view.findViewById(R.id.btnConvertTemp);
-        tvTempResult = view.findViewById(R.id.tvTempResult);
+        // Liaison des composants graphiques
+        groupeDirection  = vue.findViewById(R.id.rgTemp);
+        choixCversF      = vue.findViewById(R.id.rbCtoF);
+        choixFversC      = vue.findViewById(R.id.rbFtoC);
+        champTemperature = vue.findViewById(R.id.etTempInput);
+        boutonConvertir  = vue.findViewById(R.id.btnConvertTemp);
+        labelResultat    = vue.findViewById(R.id.tvTempResult);
 
-        btnConvertTemp.setOnClickListener(v -> {
-            String input = etTempInput.getText().toString();
-            if (TextUtils.isEmpty(input)) {
-                Toast.makeText(getContext(), "Veuillez entrer une valeur", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        boutonConvertir.setOnClickListener(v -> effectuerConversion());
 
-            double val = Double.parseDouble(input);
-            double result;
+        return vue;
+    }
 
-            if (rbCtoF.isChecked())
-                result = (1.8 * val) + 32;
-            else
-                result = (val - 32) / 1.8;
+    /**
+     * Effectue la conversion de température selon la direction choisie
+     */
+    private void effectuerConversion() {
+        String saisie = champTemperature.getText().toString().trim();
 
-            tvTempResult.setText("Résultat : " + String.format("%.2f", result));
-        });
+        if (TextUtils.isEmpty(saisie)) {
+            Toast.makeText(getContext(), "Veuillez entrer une valeur", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        return view;
+        double temperature = Double.parseDouble(saisie);
+        double resultat;
+        String unite;
+
+        if (choixCversF.isChecked()) {
+            // Formule : °C vers °F
+            resultat = (COEFFICIENT * temperature) + DECALAGE;
+            unite = "°F";
+        } else {
+            // Formule : °F vers °C
+            resultat = (temperature - DECALAGE) / COEFFICIENT;
+            unite = "°C";
+        }
+
+        labelResultat.setText("Résultat : " + String.format("%.2f", resultat) + " " + unite);
     }
 }

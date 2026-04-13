@@ -1,46 +1,58 @@
 package com.example.convertertabsjava;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
 
 import android.os.Bundle;
-import android.content.DialogInterface;
-import androidx.appcompat.app.AlertDialog;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
-import android.view.Menu;
-import android.view.MenuItem;
-import androidx.appcompat.widget.Toolbar;
+/**
+ * Activité principale de l'application Convertisseur
+ * Gère la navigation par onglets et le menu de sortie
+ * @author DOSSAH Landry
+ */
 public class MainActivity extends AppCompatActivity {
 
-    TabLayout tabLayout;
-    ViewPager2 viewPager;
-    ViewPagerAdapter adapter;
+    // Noms des onglets affichés à l'utilisateur
+    private static final String ONGLET_TEMPERATURE = "Température";
+    private static final String ONGLET_DISTANCE    = "Distance";
+
+    private TabLayout barreOnglets;
+    private ViewPager2 conteneurFragments;
+    private ViewPagerAdapter pagerAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+        // Configuration de la barre d'actions
+        Toolbar barreActions = findViewById(R.id.toolbar);
+        setSupportActionBar(barreActions);
         getSupportActionBar().setTitle("Convertisseur");
 
-        tabLayout = findViewById(R.id.tabLayout);
-        viewPager = findViewById(R.id.viewPager);
+        // Initialisation des composants de navigation
+        barreOnglets       = findViewById(R.id.tabLayout);
+        conteneurFragments = findViewById(R.id.viewPager);
 
-        // Liaison ViewPager avec l’adaptateur
-        adapter = new ViewPagerAdapter(this);
-        viewPager.setAdapter(adapter);
+        // Connexion du ViewPager à son adaptateur
+        pagerAdapter = new ViewPagerAdapter(this);
+        conteneurFragments.setAdapter(pagerAdapter);
 
-        // Liaison des onglets avec le ViewPager
-        new TabLayoutMediator(tabLayout, viewPager,
-                (tab, position) -> tab.setText(position == 0 ? "Température" : "Distance")
+        // Synchronisation des onglets avec le ViewPager
+        new TabLayoutMediator(barreOnglets, conteneurFragments,
+                (onglet, position) -> {
+                    onglet.setText(position == 0 ? ONGLET_TEMPERATURE : ONGLET_DISTANCE);
+                }
         ).attach();
     }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
@@ -50,23 +62,27 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.action_quit) {
-            showQuitDialog();
+            afficherDialogueQuitter();
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    private void showQuitDialog() {
+    /**
+     * Affiche une boîte de dialogue de confirmation avant de quitter
+     */
+    private void afficherDialogueQuitter() {
         new AlertDialog.Builder(this)
-                .setTitle("Quitter")
-                .setMessage("Voulez-vous vraiment quitter l'application ?")
-                .setPositiveButton("Oui", (dialog, which) -> finish())
-                .setNegativeButton("Non", null)
+                .setTitle("Quitter l'application")
+                .setMessage("Êtes-vous sûr de vouloir quitter ?")
+                .setPositiveButton("Oui, quitter", (dialogue, choix) -> finish())
+                .setNegativeButton("Annuler", null)
                 .show();
     }
 
     @Override
     public void onBackPressed() {
-        showQuitDialog();
+        // Interception du bouton Retour → confirmation avant fermeture
+        afficherDialogueQuitter();
     }
 }
